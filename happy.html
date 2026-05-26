@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Autonomous AI Company</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <style>
+      body {
+        margin: 0;
+        font-family: Arial;
+        background: #0b1020;
+        color: white;
+      }
+
+      .nav {
+        display: flex;
+        justify-content: space-between;
+        padding: 15px;
+        background: #111a33;
+      }
+
+      button {
+        padding: 10px 14px;
+        border: none;
+        border-radius: 10px;
+        cursor: pointer;
+      }
+
+      .primary {
+        background: #00ff88;
+        color: black;
+        font-weight: bold;
+      }
+
+      .container {
+        padding: 20px;
+      }
+
+      .card {
+        background: #162040;
+        padding: 15px;
+        margin: 10px 0;
+        border-radius: 12px;
+      }
+
+      input {
+        width: 100%;
+        padding: 10px;
+        margin: 5px 0;
+        border-radius: 8px;
+        border: none;
+      }
+
+      .hidden {
+        display: none;
+      }
+
+      .badge {
+        background: #00ff88;
+        color: black;
+        padding: 3px 8px;
+        border-radius: 20px;
+        font-size: 12px;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="nav">
+      <div><b>🦄 AI COMPANY OS</b> <span class="badge">AUTONOMOUS</span></div>
+      <div>
+        <button onclick="show('brain')">Brain</button>
+        <button onclick="show('sales')">Sales</button>
+        <button onclick="show('support')">Support</button>
+        <button onclick="show('dash')">Dashboard</button>
+      </div>
+    </div>
+
+    <!-- BRAIN -->
+    <div class="container" id="brain">
+      <h2>🧠 Company Brain (CEO Agent)</h2>
+
+      <input id="input" placeholder="Ask the company anything..." />
+
+      <button class="primary" onclick="runBrain()">Run AI Company</button>
+
+      <div class="card" id="brainOut">Waiting for input...</div>
+    </div>
+
+    <!-- SALES AGENT -->
+    <div class="container hidden" id="sales">
+      <h2>💰 Sales Agent</h2>
+      <div class="card" id="salesOut">Idle...</div>
+    </div>
+
+    <!-- SUPPORT AGENT -->
+    <div class="container hidden" id="support">
+      <h2>🛠 Support Agent</h2>
+      <div class="card" id="supportOut">Idle...</div>
+    </div>
+
+    <!-- DASHBOARD -->
+    <div class="container hidden" id="dash">
+      <h2>📊 Company Dashboard</h2>
+      <div id="stats"></div>
+
+      <button class="primary" onclick="stripe()">Activate Revenue ($29)</button>
+    </div>
+
+    <script>
+      /* =========================
+   AUTONOMOUS COMPANY STATE
+========================= */
+
+      let revenue = 0;
+
+      /* =========================
+   AI COMPANY BRAIN
+========================= */
+
+      function runBrain() {
+        const text = input.value.toLowerCase();
+
+        let decision = "";
+        let sales = "";
+        let support = "";
+
+        // 🧠 CEO LOGIC (simple autonomous routing)
+        if (text.includes("buy") || text.includes("price")) {
+          decision = "CEO → SALES AGENT ROUTED";
+          sales =
+            "Offer: Premium SaaS plan for $49/month. Limited slots. High urgency.";
+        } else if (text.includes("problem") || text.includes("error")) {
+          decision = "CEO → SUPPORT AGENT ROUTED";
+          support =
+            "We detected issue. Restart system, clear cache, retry API connection.";
+        } else {
+          decision = "CEO → STRATEGY MODE";
+          sales =
+            "No buying intent detected. Suggest upsell funnel + AI optimization.";
+          support = "System healthy.";
+        }
+
+        brainOut.innerHTML = `
+    <b>Decision:</b> ${decision}<br><br>
+    <b>AI Analysis:</b> ${text}
+  `;
+
+        document.getElementById("salesOut").innerText = sales;
+        document.getElementById("supportOut").innerText = support;
+      }
+
+      /* =========================
+   STRIPE SIMULATION
+========================= */
+
+      function stripe() {
+        revenue += 29;
+        alert("Stripe checkout (hook ready) 💳 Payment successful!");
+      }
+
+      /* =========================
+   DASHBOARD
+========================= */
+
+      function renderDash() {
+        document.getElementById("stats").innerHTML = `
+    <div class="card">Revenue: $${revenue}</div>
+    <div class="card">AI Agents: ACTIVE</div>
+    <div class="card">System: AUTONOMOUS MODE</div>
+    <div class="card">Status: SCALING READY</div>
+  `;
+      }
+
+      /* =========================
+   NAVIGATION
+========================= */
+
+      function show(x) {
+        ["brain", "sales", "support", "dash"].forEach((i) =>
+          document.getElementById(i).classList.add("hidden"),
+        );
+
+        document.getElementById(x).classList.remove("hidden");
+
+        if (x === "dash") renderDash();
+      }
+    </script>
+  </body>
+</html>
